@@ -1,11 +1,12 @@
 import Link from 'next/link';
+import { BOOK_NAV } from '@/data/navigation';
 import { pc04 } from '@/data/pc04';
 import { ArrowLeft, ArrowRight } from '@/components/shared/Arrows';
 import { ALL_FILTER, categoryHref } from '@/data/showroom';
 import styles from './Pc04.module.css';
 
 /** Measured off BN_PC_04_DESIGN_SHOWROOM.png, in 1536-wide artwork coordinates. */
-const NAV_CENTER_X = [426.5, 550, 666.5, 776, 888, 1000.5, 1111];
+const NAV_CENTER_X = [426.5, 550, 666.5, 776, 888, 1000.5, 1111, 1216.5];
 /* 공식 카테고리 8개. 첫 칩 217 · 마지막 칩 1342.5 는 시안 그대로이고 그
    사이를 균등 분할했다 — 바의 폭과 좌우 여백은 달라지지 않는다. */
 const FILTER_X = [217, 377.8, 538.6, 699.4, 860.1, 1020.9, 1181.7, 1342.5];
@@ -41,7 +42,7 @@ export default function Pc04() {
         <span className={styles.headerTagline}>{header.tagline}</span>
 
         <nav aria-label="주 메뉴">
-          {header.nav.map((item, i) => (
+          {[...header.nav, BOOK_NAV].map((item, i) => (
             <Link key={item.en} href={item.href} className={styles.navItem}
                   style={{ left: u(NAV_CENTER_X[i]) }}>
               <span className={styles.navEn}>{item.en}</span>

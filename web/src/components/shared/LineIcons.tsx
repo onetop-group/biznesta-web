@@ -63,6 +63,12 @@ export const DocIcon = () => box(<>
   <path d="M11.5 16h9M11.5 20.5h9M11.5 25h5.5" />
 </>);
 
+/** 전자책. DocIcon(서류)과 구별되게 가운데 접힌 책 모양으로 그린다. */
+export const BookIcon = () => box(<>
+  <path d="M16 8.5C13.5 6.5 10.5 5.5 5.5 5.5v17c5 0 8 1 10.5 3 2.5-2 5.5-3 10.5-3v-17c-5 0-8 1-10.5 3z" />
+  <path d="M16 8.5v17" />
+</>);
+
 export const PlayIcon = () => box(<>
   <circle cx="16" cy="16" r="12.5" />
   <path d="M13 10.5 22 16l-9 5.5z" />

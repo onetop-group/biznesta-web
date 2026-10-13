@@ -1,10 +1,11 @@
 import Link from 'next/link';
+import { BOOK_NAV } from '@/data/navigation';
 import { pc02 } from '@/data/pc02';
 import { ArrowDown, ArrowRight, BAND_ICONS } from './Icons';
 import styles from './Pc02.module.css';
 
 /** Centre of each header menu item, measured off BN_PC_02_BRAND_MESSAGE.png. */
-const NAV_CENTER_X = [453.5, 578.5, 701.5, 818.5, 932.5, 1052.5, 1165];
+const NAV_CENTER_X = [453.5, 578.5, 701.5, 818.5, 932.5, 1052.5, 1165, 1236.5];
 
 /** Bottom band, in 1536-wide artwork coordinates. */
 const BAND_ICON_X = [86, 423, 724, 1064];
@@ -43,7 +44,7 @@ export default function Pc02() {
         </Link>
 
         <nav aria-label="주 메뉴">
-          {header.nav.map((item, i) => (
+          {[...header.nav, BOOK_NAV].map((item, i) => (
             <Link
               key={item.en}
               href={item.href}

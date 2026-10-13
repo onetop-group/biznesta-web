@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BOOK_NAV } from '@/data/navigation';
 import { pc01 } from '@/data/pc01';
 import {
   ArrowDown,
@@ -10,7 +11,7 @@ import {
 import styles from './Pc01.module.css';
 
 /** Centre of each header menu item, measured off BN_PC_01_HERO.png. */
-const NAV_CENTER_X = [436.5, 555.5, 670.5, 778.5, 897, 1017, 1128.5];
+const NAV_CENTER_X = [436.5, 555.5, 670.5, 778.5, 897, 1017, 1128.5, 1225];
 
 /** x positions (in 1536-wide artwork coordinates) for the navy band. */
 const BAND_ICON_X = [91, 392, 666, 940];
@@ -51,7 +52,7 @@ export default function Pc01() {
         </Link>
 
         <nav aria-label="주 메뉴">
-          {header.nav.map((item, i) => (
+          {[...header.nav, BOOK_NAV].map((item, i) => (
             <Link
               key={item.en}
               href={item.href}

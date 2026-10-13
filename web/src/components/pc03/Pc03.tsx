@@ -1,10 +1,11 @@
 import Link from 'next/link';
+import { BOOK_NAV } from '@/data/navigation';
 import { pc03 } from '@/data/pc03';
 import { ArrowRight, BAND_ICONS, HERO_ICONS } from './Icons';
 import styles from './Pc03.module.css';
 
 /** Measured off BN_PC_03_CATEGORY.png, in 1536-wide artwork coordinates. */
-const NAV_CENTER_X = [420, 553.5, 671.5, 780.5, 893, 1004, 1104.5];
+const NAV_CENTER_X = [420, 553.5, 671.5, 780.5, 893, 1004, 1104.5, 1189.5];
 const NAV_RULE_X = [494.5, 1194];
 
 const CARD_X = [35, 333, 628, 922, 1220];
@@ -50,7 +51,7 @@ export default function Pc03() {
         <span className={styles.headerTagline}>{header.tagline}</span>
 
         <nav aria-label="주 메뉴">
-          {header.nav.map((item, i) => (
+          {[...header.nav, BOOK_NAV].map((item, i) => (
             <Link
               key={item.en}
               href={item.href}

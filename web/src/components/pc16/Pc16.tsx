@@ -1,22 +1,35 @@
 import Link from 'next/link';
+import { BOOK_NAV } from '@/data/navigation';
 import { pc16 } from '@/data/pc16';
 import { ArrowRight } from '@/components/shared/Arrows';
 import Pc16Form from './Pc16Form';
 import LocationMap from '@/components/shared/LocationMap';
 import {
-  BarsIcon, CarIcon, ChatIcon, ClockIcon, GearIcon, KakaoIcon, MailIcon,
+  BarsIcon, BookIcon, CarIcon, ChatIcon, ClockIcon, GearIcon, KakaoIcon, MailIcon,
   MonitorIcon, PeopleIcon, PhoneIcon, PinIcon, ShareIcon, TrainIcon,
 } from '@/components/shared/LineIcons';
 import type { ConsultationContext } from '@/data/navigation';
 import styles from './Pc16.module.css';
 
 /** Measured off BN_PC_16_CONTACT.png, in 1536-wide artwork coordinates. */
-const NAV_CENTER_X = [408, 537, 657, 775.5, 896, 1012, 1124.5];
-const CARD_X = [60, 403, 773, 1137];
-const CARD_W = [328, 355, 349, 339];
+const NAV_CENTER_X = [408, 537, 657, 775.5, 896, 1012, 1124.5, 1213];
+/**
+ * 상담 채널 카드 5칸 (2026-10-13 — 전자책 카드를 더하면서 다시 나눴다).
+ *
+ * 줄의 바깥 경계는 시안 그대로다 — 왼쪽 60 에서 시작해 오른쪽 1476 에서 끝나고,
+ * 칸 사이는 15 다. 안쪽 폭만 다시 나눴다.
+ *
+ * ★ 다섯 칸을 똑같이 나누면(271씩) 글자가 칸 밖으로 나간다. 카드 안의 글자는
+ *   줄바꿈하지 않기 때문이다(white-space: nowrap). 실측한 글자 오른쪽 끝은
+ *   전화 276 · 카카오톡 207 · 이메일 290 · 온라인 271 이었다 — 이메일 주소가
+ *   가장 길다. 그래서 칸마다 자기 글자가 들어갈 만큼씩 폭을 주고, 남는 여유를
+ *   고르게 나눠 가졌다. 눈으로는 폭이 조금씩 다른 것이 거의 보이지 않는다.
+ */
+const CARD_X = [60, 375, 620.5, 949.5, 1259.5];
+const CARD_W = [300, 230.5, 314, 295, 216.5];
 const BAND_CX = [605, 719.5, 836, 952.5, 1084];
 
-const CARD_ICONS = { phone: PhoneIcon, kakao: KakaoIcon, mail: MailIcon, chat: ChatIcon };
+const CARD_ICONS = { phone: PhoneIcon, kakao: KakaoIcon, mail: MailIcon, chat: ChatIcon, book: BookIcon };
 const LOC_ICONS = { pin: PinIcon, train: TrainIcon, car: CarIcon, clock: ClockIcon };
 const PANEL_ICONS = { monitor: MonitorIcon, gear: GearIcon, people: PeopleIcon, bars: BarsIcon };
 const BAND_ICONS = { monitor: MonitorIcon, share: ShareIcon, gear: GearIcon, people: PeopleIcon, bars: BarsIcon };
@@ -51,7 +64,7 @@ export default function Pc16({ context = {} }: { context?: ConsultationContext }
         </Link>
         <span className={styles.headerTagline}>{header.tagline}</span>
         <nav aria-label="주 메뉴">
-          {header.nav.map((item, i) => (
+          {[...header.nav, BOOK_NAV].map((item, i) => (
             <Link key={item.en} href={item.href} className={styles.navItem} style={{ left: u(NAV_CENTER_X[i]) }}>
               <span className={styles.navEn}>{item.en}</span>
               <span className={styles.navKo}>{item.ko}</span>

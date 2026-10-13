@@ -28,7 +28,7 @@ export type ContactCard = {
   id: number;
   order: number;
   visible: boolean;
-  icon: 'phone' | 'kakao' | 'mail' | 'chat';
+  icon: 'phone' | 'kakao' | 'mail' | 'chat' | 'book';
   title: string;
   /** unconfirmed until BIZNESTA fixes its contact details — see the file header */
   value: string;
@@ -52,7 +52,10 @@ export const pc16 = {
       { en: 'ABOUT', ko: '회사소개', href: '/about' },
       { en: 'CONTACT', ko: '제작 상담', href: '/contact' },
     ],
-    cta: { label: '제작 상담하기', href: '/contact?source=contact' },
+    /* 2026-10-13 — CONTACT 화면에서만 상단 버튼을 전자책으로 바꿨다.
+       이 화면은 이미 상담 페이지라서 '제작 상담하기' 가 제자리걸음이었다.
+       다른 15개 화면의 상단 버튼은 각자의 데이터에 있고, 그대로 상담으로 간다. */
+    cta: { label: '전자책 둘러보기', href: '/book' },
   },
 
   hero: {
@@ -85,6 +88,13 @@ export const pc16 = {
       title: '이메일 문의', value: CONSULT_EMAIL, note: '확인 후 빠르게 답변드립니다.' },
     { id: 4, order: 4, visible: true, icon: 'chat' as const,
       title: '온라인 상담', value: '아래 상담폼을 작성해주세요.', note: '빠르게 답변드리겠습니다.' },
+    /* 2026-10-13 — 전자책으로 가는 길. 상담 채널 줄 끝에 나란히 둔다.
+       ★ 다섯 칸을 똑같은 폭으로 나누면 기존 카드의 글자가 넘친다(이메일 주소가
+         가장 길다). 그래서 칸마다 글자 길이에 맞춰 폭을 다르게 줬다 —
+         Pc16.tsx 의 CARD_X · CARD_W 주석 참고. */
+    { id: 5, order: 5, visible: true, icon: 'book' as const,
+      title: 'BIZNESTA BOOK', value: '전자책 둘러보기', note: '바로 읽는 PDF 전자책',
+      href: '/book' },
   ] as ContactCard[],
 
   form: {

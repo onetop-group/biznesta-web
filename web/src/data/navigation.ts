@@ -39,14 +39,26 @@ export const NAV: NavItem[] = [
   { en: 'PRICE', ko: '제작 비용', href: '/price' },
   { en: 'PORTFOLIO', ko: '제작 사례', href: '/portfolio' },
   { en: 'JOURNAL', ko: '저널', href: '/journal' },
-  /* 2026-09-28 — BIZNESTA BOOK(전자책 스토어) 추가.
-     ★ 이 목록은 모바일 드로어만 쓴다(components/site/MobileMenu.tsx 한 곳).
-       PC 상단 GNB 는 각 화면 데이터(pc01~16.ts)의 header.nav 7개라서
-       여기에 한 줄을 더해도 PC 시안은 한 픽셀도 바뀌지 않는다. */
+  /* 2026-09-28 — BIZNESTA BOOK(전자책 스토어) 추가. 모바일 드로어가 이 목록을 쓴다
+     (components/site/MobileMenu.tsx 한 곳). */
   { en: 'BOOK', ko: 'BIZNESTA BOOK', href: '/book' },
   { en: 'ABOUT', ko: '회사소개', href: '/about' },
   { en: 'CONTACT', ko: '제작 상담', href: '/contact' },
 ];
+
+/**
+ * PC 상단 GNB 맨 끝에 붙는 BIZNESTA BOOK 항목.
+ *
+ * 2026-10-13 — PC01~16 의 header.nav 7개는 각 시안에서 실측한 좌표에 하나씩
+ * 놓여 있다. 그 7개는 **한 픽셀도 움직이지 않는다.** 대신 마지막 메뉴(CONTACT)와
+ * 오른쪽 상담 버튼 사이에 원래 비어 있던 공간에 이 항목 하나를 더 놓는다.
+ * 각 화면의 X 좌표는 그 빈 공간의 가운데로 실측해 Pc**.tsx 의 NAV_CENTER_X
+ * 맨 뒤에 들어 있다 (좌우 여백 35~60u · pc02 만 21u 로 좁다).
+ *
+ * 한글 줄을 'BIZNESTA BOOK' 이 아니라 '전자책' 으로 적는 이유는 폭 때문이다 —
+ * 긴 이름은 상담 버튼과 겹친다. 모바일 드로어는 자리가 넉넉해 전체 이름을 쓴다.
+ */
+export const BOOK_NAV: NavItem = { en: 'BOOK', ko: '전자책', href: '/book' };
 
 /** 상담 진입 시 "어디에서 왔는지" 를 유지하기 위한 값. 아직 저장하지 않는다. */
 export type ConsultationSource =

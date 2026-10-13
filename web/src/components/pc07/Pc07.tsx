@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BOOK_NAV } from '@/data/navigation';
 import { pc07 } from '@/data/pc07';
 import { ArrowLeft, ArrowRight } from '@/components/shared/Arrows';
 import { BulbIcon, GemIcon, GearIcon, GrowthIcon, MonitorIcon, PenIcon, PeopleIcon } from './Icons';
@@ -6,7 +7,7 @@ import { ALL_FILTER, categoryHref } from '@/data/showroom';
 import styles from './Pc07.module.css';
 
 /** Measured off BN_PC_07_NEW_DESIGN.png, in 1536-wide artwork coordinates. */
-const NAV_CENTER_X = [416, 552.5, 673, 786.5, 903, 1015.5, 1114.5];
+const NAV_CENTER_X = [416, 552.5, 673, 786.5, 903, 1015.5, 1114.5, 1224.5];
 const NAV_RULE_X = [491.5, 610.5, 734.5, 838.5, 966, 1060.5, 1230];
 const FEATURE_X = [115.5, 249.5, 393, 534];
 const FEATURE_RULE_X = [182, 321, 463];
@@ -40,7 +41,7 @@ export default function Pc07() {
         </Link>
         <span className={styles.headerTagline}>{header.tagline}</span>
         <nav aria-label="주 메뉴">
-          {header.nav.map((item, i) => (
+          {[...header.nav, BOOK_NAV].map((item, i) => (
             <Link key={item.en} href={item.href} className={styles.navItem} style={{ left: u(NAV_CENTER_X[i]) }}>
               <span className={styles.navEn}>{item.en}</span>
               <span className={styles.navKo}>{item.ko}</span>

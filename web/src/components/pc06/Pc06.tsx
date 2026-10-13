@@ -2,11 +2,11 @@ import Link from 'next/link';
 import { pc06 } from '@/data/pc06';
 import { ArrowRight } from '@/components/shared/Arrows';
 import { BadgeIcon, BuildingIcon, CapIcon, CheckIcon, CrownIcon, DocIcon, PeopleIcon } from './Icons';
-import { consultHref } from '@/data/navigation';
+import { BOOK_NAV, consultHref } from '@/data/navigation';
 import styles from './Pc06.module.css';
 
 /** Measured off BN_PC_06_DESIGN_DETAIL.png, in 1536-wide artwork coordinates. */
-const NAV_CENTER_X = [407.5, 536, 654.5, 769, 895, 1010, 1118.5];
+const NAV_CENTER_X = [407.5, 536, 654.5, 769, 895, 1010, 1118.5, 1210.5];
 const NAV_RULE_X = [477, 593.5, 716, 826, 959, 1060, 1210];
 
 const SWATCH_X = [44, 122, 200, 278];
@@ -46,7 +46,7 @@ export default function Pc06({ slug }: { slug?: string } = {}) {
         </Link>
         <span className={styles.headerTagline}>{header.tagline}</span>
         <nav aria-label="주 메뉴">
-          {header.nav.map((item, i) => (
+          {[...header.nav, BOOK_NAV].map((item, i) => (
             <Link key={item.en} href={item.href} className={styles.navItem} style={{ left: u(NAV_CENTER_X[i]) }}>
               <span className={styles.navEn}>{item.en}</span>
               <span className={styles.navKo}>{item.ko}</span>

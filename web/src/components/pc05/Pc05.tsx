@@ -2,11 +2,11 @@ import Link from 'next/link';
 import { pc05 } from '@/data/pc05';
 import { ArrowLeft, ArrowRight } from '@/components/shared/Arrows';
 import { CalendarIcon, CheckIcon, CupIcon, HomeIcon, PinIcon, ShareIcon } from './Icons';
-import { consultHref } from '@/data/navigation';
+import { BOOK_NAV, consultHref } from '@/data/navigation';
 import styles from './Pc05.module.css';
 
 /** Measured off BN_PC_05_CATEGORY_DETAIL.png, in 1536-wide artwork coordinates. */
-const NAV_CENTER_X = [436.5, 558, 676.5, 783, 897.5, 1018, 1133];
+const NAV_CENTER_X = [436.5, 558, 676.5, 783, 897.5, 1018, 1133, 1229];
 const FEATURE_X = [145.5, 288, 428, 556.5];
 const FEATURE_TOP = 388;
 
@@ -46,7 +46,7 @@ export default function Pc05({ slug }: { slug?: string } = {}) {
         </Link>
         <span className={styles.headerTagline}>{header.tagline}</span>
         <nav aria-label="주 메뉴">
-          {header.nav.map((item, i) => (
+          {[...header.nav, BOOK_NAV].map((item, i) => (
             <Link key={item.en} href={item.href} className={styles.navItem}
                   style={{ left: u(NAV_CENTER_X[i]) }}>
               <span className={styles.navEn}>{item.en}</span>

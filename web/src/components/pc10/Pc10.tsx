@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { BOOK_NAV } from '@/data/navigation';
 import { pc10 } from '@/data/pc10';
 import { ArrowRight } from '@/components/shared/Arrows';
 import {
@@ -8,7 +9,7 @@ import {
 import styles from './Pc10.module.css';
 
 /** Measured off BN_PC_10_ADMIN_SYSTEM.png, in 1536-wide artwork coordinates. */
-const NAV_CENTER_X = [411.5, 540.5, 663.5, 781.5, 897, 1011.5, 1120];
+const NAV_CENTER_X = [411.5, 540.5, 663.5, 781.5, 897, 1011.5, 1120, 1208.5];
 const CHECK_Y = [368, 399.5, 431];
 const CARD_X = [350, 536, 726, 915, 1105, 1300];
 const CARD_W = [176, 180, 179, 181, 186, 185];
@@ -38,7 +39,7 @@ export default function Pc10() {
         </Link>
         <span className={styles.headerTagline}>{header.tagline}</span>
         <nav aria-label="주 메뉴">
-          {header.nav.map((item, i) => (
+          {[...header.nav, BOOK_NAV].map((item, i) => (
             <Link key={item.en} href={item.href} className={styles.navItem} style={{ left: u(NAV_CENTER_X[i]) }}>
               <span className={styles.navEn}>{item.en}</span>
               <span className={styles.navKo}>{item.ko}</span>
