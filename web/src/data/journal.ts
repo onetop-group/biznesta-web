@@ -20,7 +20,8 @@ export type JournalCategoryId = 'all' | 'news' | 'insight' | 'new-design' | 'not
 export type JournalCategory = { id: JournalCategoryId; label: string };
 
 export type JournalCover = {
-  webp: string;
+  /** 공개 글(DB) 표지는 한 장뿐이라 webp 가 없을 수 있다 */
+  webp?: string;
   jpg: string;
   /** 원본을 고치지 않고 보여줄 자리만 정한다 */
   position: string;
@@ -35,6 +36,8 @@ export type JournalStory = {
   cover: JournalCover;
   /** 실제 발행일이 생기면 그때 채운다. 없으면 화면에 날짜가 나오지 않는다. */
   publishedAt?: string;
+  /** 공개된 글이면 상세 주소(/journal/<slug>). 하드코딩 4개는 없다 → READ MORE 는 표시만. */
+  href?: string;
 };
 
 export const JOURNAL_CATEGORIES: JournalCategory[] = [

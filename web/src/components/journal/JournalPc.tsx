@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from '@/components/shared/Arrows';
 import { consultHref } from '@/data/navigation';
 import { pc12 } from '@/data/pc12';
-import { JOURNAL_CATEGORIES, JOURNAL_COPY, JOURNAL_STORIES, categoryLabel } from '@/data/journal';
+import { JOURNAL_CATEGORIES, JOURNAL_COPY, JOURNAL_STORIES, categoryLabel, type JournalStory } from '@/data/journal';
 import styles from './JournalPc.module.css';
 
 /**
@@ -20,16 +20,24 @@ import styles from './JournalPc.module.css';
  * 머리줄은 시안 속 메뉴가 아니라 **이미 쓰고 있는 공식 Global Header** 다
  * (로고 · 7개 메뉴 · 제작 상담하기 · 좌표 · 타이포 그대로).
  *
- * 아직 이어붙이지 않은 것은 링크로 만들지 않는다 — 분류 · VIEW ALL JOURNAL ·
- * READ MORE 는 표시만 한다. 실제로 이어진 곳은 로고 · 공식 메뉴 · 상담 둘이다.
+ * 2026-12-09 저널 게시판 연결 — 생김새는 그대로 두고 연결만 붙였다:
+ *   분류 → /journal/all?category=… · VIEW ALL JOURNAL → /journal/all ·
+ *   카드 4장 = 공개 글이 있으면 최신 4개(READ MORE → /journal/<slug>),
+ *   없으면 처음 승인된 4개 그대로(READ MORE 는 표시만).
  */
 const NAV_CENTER_X = [409.5, 537.5, 657, 777.5, 896.5, 1010, 1119];
 /** 카드 4장의 왼쪽 좌표 (폭 278.75, 사이 22) */
 const CARD_X = [281, 581.75, 882.5, 1183.25];
 const BAND_KEY_Y = [920, 941, 962, 983];
 const u = (n: number) => `calc(${n} * var(--s))`;
+/** 공개 글 제목은 길이가 제각각이라 카드 칸(3줄)을 넘지 않게 자른다 */
+const CLAMP_PC: React.CSSProperties = {
+  display: '-webkit-box', WebkitLineClamp: 3, WebkitBoxOrient: 'vertical', overflow: 'hidden',
+};
 
-export default function JournalPc() {
+export default function JournalPc({ stories }: { stories?: JournalStory[] } = {}) {
+  /* 2026-12-09 — 공개 글이 있으면 최신 4개, 없으면 처음 승인된 4개 그대로 */
+  const list = stories && stories.length > 0 ? stories : JOURNAL_STORIES;
   const { header } = pc12;
   const c = JOURNAL_COPY;
 
@@ -94,15 +102,15 @@ export default function JournalPc() {
         </div>
 
         {/* --------------------------- 분류 줄 ---------------------------
-            이번 단계에서는 고르는 기능을 붙이지 않는다. 모양만 세운다. */}
+            모양은 그대로, 누르면 전체 목록의 그 분류로 간다. */}
         <div className={styles.catBand} aria-hidden />
         <nav className={styles.cats} aria-label="저널 분류">
           {JOURNAL_CATEGORIES.map((k) => (
-            <span key={k.id}
+            <Link key={k.id} href={k.id === 'all' ? '/journal/all' : `/journal/all?category=${k.id}`}
                   className={`${styles.cat} ${k.id === 'all' ? styles.catOn : ''}`}
                   aria-current={k.id === 'all' ? 'true' : undefined}>
               {k.label}
-            </span>
+            </Link>
           ))}
         </nav>
         <span className={styles.catDivider} aria-hidden />
@@ -112,16 +120,16 @@ export default function JournalPc() {
         <p className={styles.listEyebrow}>{c.listEyebrow}</p>
         <span className={styles.listRule} aria-hidden />
         <h2 className={styles.listTitle}>{c.listTitle}</h2>
-        <span className={styles.viewAll}>
+        <Link href="/journal/all" className={styles.viewAll}>
           {c.viewAll}
           <ArrowRight />
-        </span>
+        </Link>
 
-        {JOURNAL_STORIES.map((s, i) => (
+        {list.map((s, i) => (
           <article key={s.id} className={styles.card} style={{ left: u(CARD_X[i]) }}>
             <span className={styles.cardShot}>
               <picture>
-                <source srcSet={s.cover.webp} type="image/webp" />
+                {s.cover.webp && <source srcSet={s.cover.webp} type="image/webp" />}
                 <img src={s.cover.jpg} alt={s.cover.alt}
                      style={{ objectPosition: s.cover.position }}
                      width={1536} height={470} loading={i < 2 ? undefined : 'lazy'} />
@@ -129,12 +137,21 @@ export default function JournalPc() {
             </span>
             <span className={styles.cardCat}>{categoryLabel(s.category)}</span>
             <h3 className={styles.cardTitle}>
-              {s.title.map((line) => <span key={line}>{line}</span>)}
+              {s.href
+                ? <Link href={s.href}><span style={CLAMP_PC}>{s.title.join(' ')}</span></Link>
+                : s.title.map((line) => <span key={line}>{line}</span>)}
             </h3>
-            <span className={styles.cardMore}>
-              {c.readMore}
-              <ArrowRight />
-            </span>
+            {s.href ? (
+              <Link href={s.href} className={styles.cardMore} aria-label={`${s.title.join(' ')} 읽기`}>
+                {c.readMore}
+                <ArrowRight />
+              </Link>
+            ) : (
+              <span className={styles.cardMore}>
+                {c.readMore}
+                <ArrowRight />
+              </span>
+            )}
           </article>
         ))}
 

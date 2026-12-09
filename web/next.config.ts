@@ -9,6 +9,13 @@ const nextConfig: NextConfig = {
        (src/lib/book/* 가 전부 'server-only' 다). */
   serverExternalPackages: ['pg'],
 
+  /* 저널 원고(content/journal/*.md)는 서버에서 fs 로 읽는다. 추적기가 놓치지 않게 함수에 함께 싣는다. */
+  outputFileTracingIncludes: {
+    '/journal': ['./content/journal/**/*'],
+    '/journal/**': ['./content/journal/**/*'],
+    '/sitemap.xml': ['./content/journal/**/*'],
+  },
+
   /* 손님에게 보이는 이름은 BIZNESTA BOOK 이므로 주소도 /book 이다.
      /store 는 내부에서 쓰던 이름이라 이미 나간 주소가 깨지지 않게 넘겨 준다. */
   async redirects() {

@@ -1,0 +1,85 @@
+/* 저널 읽기 화면 공통 머리줄 · 네이비 상담 띠.
+   색은 저널 목록(JournalPc.module.css)의 값 그대로: ivory #faf6ef · navy #0e1d2e · bronze #a08160 */
+
+@font-face {
+  /* 사이트 글꼴에 없는 한글만 이 파일에서 가져온다 (scripts/build-journal-font.mjs) */
+  font-family: 'Pretendard Journal';
+  font-style: normal;
+  font-weight: 300 900;
+  font-display: swap;
+  src: url('/fonts/pretendard-ksx.woff2') format('woff2');
+}
+
+.header {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(250, 246, 239, 0.96);
+  backdrop-filter: saturate(1.2) blur(6px);
+  border-bottom: 1px solid rgba(181, 164, 144, 0.32);
+}
+.headInner {
+  max-width: 1440px; margin: 0 auto; height: 84px; padding: 0 48px;
+  display: flex; align-items: center; gap: 32px;
+}
+.brand { display: flex; flex-direction: column; gap: 6px; flex: none; }
+.wordmark { width: 168px; height: auto; display: block; }
+.lockup { display: none; }
+.tagline { font-size: 9.5px; font-weight: 600; letter-spacing: 0.32em; color: #6f6455; }
+
+.nav { flex: 1 1 auto; display: flex; justify-content: center; gap: clamp(18px, 2.6vw, 44px); }
+.navItem { display: flex; flex-direction: column; align-items: center; gap: 4px; }
+.navEn { font-size: 12.5px; font-weight: 700; letter-spacing: 0.04em; color: #14202c; }
+.navKo { font-size: 10.5px; color: #6b7480; white-space: nowrap; }
+.navItem:hover .navEn { color: #a08160; }
+
+.headCta, .bandCta {
+  display: inline-flex; align-items: center; gap: 10px; flex: none;
+  height: 44px; padding: 0 26px; border-radius: 999px;
+  background: linear-gradient(100deg, #e2c9a3 0%, #c9a77a 55%, #b8926a 100%);
+  color: #14202c; font-size: 14px; font-weight: 700; white-space: nowrap;
+  box-shadow: 0 6px 16px rgba(160, 129, 96, 0.22);
+}
+.headCta svg, .bandCta svg { width: 15px; height: 15px; }
+
+.menuBtn { display: none; }
+.menuLabel { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.burger { display: flex; flex-direction: column; gap: 5px; width: 24px; }
+.burger > span { display: block; height: 2.5px; border-radius: 2px; background: #22303f; }
+
+.main {
+  background: #faf6ef; color: #14202c; min-height: 60vh;
+  font-family: 'Pretendard Variable', 'Pretendard Journal', Pretendard, -apple-system, BlinkMacSystemFont,
+    'Apple SD Gothic Neo', 'Noto Sans KR', 'Malgun Gothic', sans-serif;
+}
+
+/* ------------------------------ 네이비 띠 ------------------------------ */
+.band { background: linear-gradient(122deg, #15202d 0%, #131d28 52%, #0b141e 100%); color: #f4efe6; }
+.bandInner {
+  max-width: 1440px; margin: 0 auto; padding: 40px 48px;
+  display: grid; grid-template-columns: auto 1fr auto auto auto; align-items: center; gap: 40px;
+}
+.bandBrand { display: flex; flex-direction: column; gap: 8px; }
+.bandBrand img { width: 150px; height: auto; }
+.bandBrand span { font-size: 9px; letter-spacing: 0.3em; color: rgba(244, 239, 230, 0.55); }
+.bandLabel { margin: 0 0 10px; font-size: 11px; font-weight: 600; letter-spacing: 0.3em; color: #c9a77a; }
+.bandTitle { margin: 0; font-size: 22px; font-weight: 700; line-height: 1.45; letter-spacing: -0.03em; }
+.bandTitle span, .bandNote span { display: block; }
+.bandNote { margin: 0; font-size: 13px; line-height: 1.7; color: rgba(244, 239, 230, 0.7); }
+.bandKeys { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px;
+  font-size: 10px; letter-spacing: 0.34em; color: rgba(244, 239, 230, 0.6); }
+
+@media (max-width: 1180px) {
+  .navKo { display: none; }
+  .headInner { gap: 20px; padding: 0 28px; }
+  .bandInner { grid-template-columns: 1fr auto; }
+  .bandBrand, .bandKeys, .bandNote { display: none; }
+}
+
+@media (max-width: 1023px) {
+  .headInner { height: 64px; padding: 0 20px; justify-content: space-between; }
+  .nav, .headCta, .tagline, .wordmark { display: none; }
+  .lockup { display: block; width: 112px; height: auto; }
+  .menuBtn { display: inline-flex; padding: 8px; border: 0; background: none; cursor: pointer; }
+  .bandInner { grid-template-columns: 1fr; gap: 18px; padding: 36px 22px 40px; }
+  .bandTitle { font-size: 20px; }
+  .bandCta { justify-self: start; }
+}

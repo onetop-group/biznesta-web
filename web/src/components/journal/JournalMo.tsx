@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from '@/components/shared/Arrows';
 import { consultHref } from '@/data/navigation';
 import { mo12 } from '@/data/mo12';
-import { JOURNAL_CATEGORIES, JOURNAL_COPY, JOURNAL_STORIES, categoryLabel } from '@/data/journal';
+import { JOURNAL_CATEGORIES, JOURNAL_COPY, JOURNAL_STORIES, categoryLabel, type JournalStory } from '@/data/journal';
 import MobileMenu from '@/components/site/MobileMenu';
 import styles from './JournalMo.module.css';
 
@@ -22,8 +22,15 @@ import styles from './JournalMo.module.css';
  */
 const ROW_Y = [806, 990, 1210, 1394];
 const u = (n: number) => `calc(${n} * var(--s))`;
+/** 공개 글 제목은 칸(2줄)을 넘지 않게 자른다. 하드코딩 4개는 원래대로 한 줄씩 */
+const CLAMP_MO: React.CSSProperties = {
+  display: '-webkit-box', WebkitLineClamp: 2, WebkitBoxOrient: 'vertical', overflow: 'hidden',
+  whiteSpace: 'normal', wordBreak: 'keep-all',
+};
 
-export default function JournalMo() {
+export default function JournalMo({ stories }: { stories?: JournalStory[] } = {}) {
+  /* 2026-12-09 — 공개 글이 있으면 최신 4개, 없으면 처음 승인된 4개 그대로 */
+  const list = stories && stories.length > 0 ? stories : JOURNAL_STORIES;
   const c = JOURNAL_COPY;
 
   return (
@@ -67,27 +74,27 @@ export default function JournalMo() {
         <div className={styles.catBand} aria-hidden />
         <nav className={styles.cats} aria-label="저널 분류">
           {JOURNAL_CATEGORIES.map((k) => (
-            <span key={k.id}
+            <Link key={k.id} href={k.id === 'all' ? '/journal/all' : `/journal/all?category=${k.id}`}
                   className={`${styles.cat} ${k.id === 'all' ? styles.catOn : ''}`}
                   aria-current={k.id === 'all' ? 'true' : undefined}>
               {k.label}
-            </span>
+            </Link>
           ))}
         </nav>
 
         {/* ------------------------ LATEST JOURNAL ----------------------- */}
         <p className={styles.listEyebrow}>{c.listEyebrow}</p>
         <h2 className={styles.listTitle}>{c.listTitle}</h2>
-        <span className={styles.viewAll}>
+        <Link href="/journal/all" className={styles.viewAll}>
           {c.viewAllShort}
           <ArrowRight />
-        </span>
+        </Link>
 
-        {JOURNAL_STORIES.map((s, i) => (
+        {list.map((s, i) => (
           <article key={s.id} className={styles.row} style={{ top: u(ROW_Y[i]) }}>
             <span className={styles.rowShot}>
               <picture>
-                <source srcSet={s.cover.webp} type="image/webp" />
+                {s.cover.webp && <source srcSet={s.cover.webp} type="image/webp" />}
                 <img src={s.cover.jpg} alt={s.cover.alt}
                      style={{ objectPosition: s.cover.position }}
                      width={1536} height={470} loading={i < 2 ? undefined : 'lazy'} />
@@ -96,14 +103,23 @@ export default function JournalMo() {
             <span className={styles.rowText}>
               <span className={styles.rowCat}>{categoryLabel(s.category)}</span>
               <h3 className={styles.rowTitle}>
-                {s.title.map((line) => <span key={line}>{line}</span>)}
+                {s.href
+                  ? <Link href={s.href}><span style={CLAMP_MO}>{s.title.join(' ')}</span></Link>
+                  : s.title.map((line) => <span key={line}>{line}</span>)}
               </h3>
-              <span className={styles.rowMore}>
-                {c.readMore}
-                <ArrowRight />
-              </span>
+              {s.href ? (
+                <Link href={s.href} className={styles.rowMore} aria-label={`${s.title.join(' ')} 읽기`}>
+                  {c.readMore}
+                  <ArrowRight />
+                </Link>
+              ) : (
+                <span className={styles.rowMore}>
+                  {c.readMore}
+                  <ArrowRight />
+                </span>
+              )}
             </span>
-            {i < JOURNAL_STORIES.length - 1 && <span className={styles.rowRule} aria-hidden />}
+            {i < list.length - 1 && <span className={styles.rowRule} aria-hidden />}
           </article>
         ))}
 
