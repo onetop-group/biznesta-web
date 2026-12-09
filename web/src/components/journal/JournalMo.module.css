@@ -113,6 +113,8 @@
 .rowMore { display: inline-flex; align-items: center; gap: calc(12 * var(--s));
   margin-top: calc(18 * var(--s)); font-size: calc(20 * var(--s)); font-weight: 600;
   letter-spacing: 0.13em; color: #22303f; white-space: nowrap; }
+/* 카드 전체 누름 자리 — 사진과 글 칸을 덮는 투명 링크 */
+.rowHit { position: absolute; inset: 0; z-index: 1; }
 .rowMore svg { width: calc(20 * var(--s)); height: calc(20 * var(--s)); }
 .rowRule { position: absolute; left: 0; bottom: calc(-26 * var(--s));
   width: calc(800 * var(--s)); height: 1px; background: rgba(181, 164, 144, 0.4); }

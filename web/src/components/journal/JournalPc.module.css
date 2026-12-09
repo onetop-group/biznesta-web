@@ -145,6 +145,8 @@
   display: inline-flex; align-items: center; gap: calc(9 * var(--s));
   font-size: calc(11 * var(--s)); font-weight: 600; letter-spacing: 0.13em;
   color: #22303f; white-space: nowrap; }
+/* 카드 전체 누름 자리 — 사진부터 READ MORE 까지 덮는 투명 링크 */
+.cardHit { position: absolute; left: 0; top: 0; width: 100%; height: calc(252 * var(--s)); z-index: 1; }
 .cardMore svg { width: calc(12 * var(--s)); height: calc(12 * var(--s)); }
 
 /* --------------------------- 네이비 띠 --------------------------- */

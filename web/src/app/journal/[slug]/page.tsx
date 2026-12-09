@@ -4,7 +4,7 @@ import { notFound } from 'next/navigation';
 import { ArrowRight } from '@/components/shared/Arrows';
 import JournalChrome from '@/components/journal/JournalChrome';
 import JournalArticleView from '@/components/journal/JournalArticleView';
-import { getPublishedPost, relatedPosts } from '@/lib/journal/posts';
+import { getPublishedPost, relatedPosts, staticPostSlugs } from '@/lib/journal/posts';
 import { plain } from '@/lib/journal/markdown';
 import { SITE_NAME, SITE_URL } from '@/lib/site';
 import styles from '@/components/journal/JournalArticle.module.css';
@@ -20,6 +20,12 @@ type Params = { params: Promise<{ slug: string }> };
 
 /* 예약 글이 공개 시각을 지나면 5분 안에 보이도록 */
 export const revalidate = 300;
+
+/* 공개된 원고 글은 배포 때 미리 만들어 둔다(바로 열린다). 그 뒤에 공개 시각이 된 예약 글은
+   처음 열릴 때 만들어지고, 이후에는 같은 방식으로 5분마다 새로 고친다. */
+export async function generateStaticParams() {
+  return (await staticPostSlugs()).map((slug) => ({ slug }));
+}
 
 const AUTHOR = '비즈네스타 대표 원미희';
 

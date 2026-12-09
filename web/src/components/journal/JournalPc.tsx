@@ -127,6 +127,8 @@ export default function JournalPc({ stories }: { stories?: JournalStory[] } = {}
 
         {list.map((s, i) => (
           <article key={s.id} className={styles.card} style={{ left: u(CARD_X[i]) }}>
+            {/* 사진 · 카드 어디를 눌러도 글로 간다(보이는 모양은 그대로) */}
+            {s.href && <Link href={s.href} className={styles.cardHit} aria-hidden tabIndex={-1} />}
             <span className={styles.cardShot}>
               <picture>
                 {s.cover.webp && <source srcSet={s.cover.webp} type="image/webp" />}

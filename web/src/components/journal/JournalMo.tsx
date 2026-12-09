@@ -92,6 +92,8 @@ export default function JournalMo({ stories }: { stories?: JournalStory[] } = {}
 
         {list.map((s, i) => (
           <article key={s.id} className={styles.row} style={{ top: u(ROW_Y[i]) }}>
+            {/* 사진 · 카드 어디를 눌러도 글로 간다(보이는 모양은 그대로) */}
+            {s.href && <Link href={s.href} className={styles.rowHit} aria-hidden tabIndex={-1} />}
             <span className={styles.rowShot}>
               <picture>
                 {s.cover.webp && <source srcSet={s.cover.webp} type="image/webp" />}

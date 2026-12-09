@@ -17,6 +17,10 @@ import {
  * 저장소 원고(content/journal/*.md · static.ts)도 합쳐 보여 준다(같은 slug 는 DB 우선).
  * Supabase 가 없거나 표가 아직 없으면(0008 적용 전) 원고 글만 나온다.
  * 둘 다 없으면 /journal 은 처음 승인된 하드코딩 4개 그대로, 글 상세는 404.
+ *
+ * 2026-12-09 속도 — 0008 적용 전에는 DB 조회가 응답 없이 오래 걸려 글 상세가 15초 가까이 걸렸다.
+ * 그래서 DB 글 읽기는 JOURNAL_DB_READ=on 일 때만 하고(0008 적용 뒤 켠다), 켜져 있어도
+ * 1.5초 안에 답이 없거나 표가 없으면 바로 원고 글만 쓴다(표가 없으면 5분 동안 다시 묻지 않는다).
  */
 
 const COLUMNS = 'slug, category, title, excerpt, body, cover, seo_title, meta_description, published_at, updated_at';
@@ -48,6 +52,36 @@ function mergePosts(db: JournalPost[], files: JournalPost[]): JournalPost[] {
     .sort((a, b) => (b.publishedAt ?? '').localeCompare(a.publishedAt ?? ''));
 }
 
+const DB_TIMEOUT_MS = 1500;
+let dbOffUntil = 0;
+
+/** DB 글 읽기를 해도 되는가 — 스위치가 켜져 있고, 최근에 표 없음/시간초과가 없었을 때만 */
+function journalDb() {
+  if (process.env.JOURNAL_DB_READ !== 'on') return null;
+  if (Date.now() < dbOffUntil) return null;
+  return getSupabase();
+}
+
+/** DB 조회를 짧게 끊는다. 실패하면 null(원고 글로 넘어간다). */
+async function dbRead<T>(run: (signal: AbortSignal) => PromiseLike<{ data: T | null; error: { code?: string } | null }>): Promise<T | null> {
+  const ctl = new AbortController();
+  const timer = setTimeout(() => ctl.abort(), DB_TIMEOUT_MS);
+  try {
+    const { data, error } = await run(ctl.signal);
+    if (error) {
+      /* 표가 없다(0008 미적용) · 시간초과 → 5분 동안 DB 를 건너뛴다 */
+      dbOffUntil = Date.now() + 5 * 60_000;
+      return null;
+    }
+    return data;
+  } catch {
+    dbOffUntil = Date.now() + 5 * 60_000;
+    return null;
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
 export async function listPublishedPosts(
   opts: { category?: JournalPostCategory; limit?: number } = {},
 ): Promise<JournalPost[]> {
@@ -61,17 +95,18 @@ export async function listPublishedPosts(
     .filter((p) => !opts.category || p.category === opts.category);
   const cap = (xs: JournalPost[]) => xs.slice(0, Math.min(opts.limit ?? 100, 100));
 
-  const db = getSupabase();
+  const db = journalDb();
   if (!db) return cap(files);
-  let q = db.from('journal_posts').select(LIST_COLUMNS)
-    .eq('status', 'published')
-    .lte('published_at', new Date().toISOString())
-    .order('published_at', { ascending: false })
-    .limit(Math.min(opts.limit ?? 100, 100));
-  if (opts.category) q = q.eq('category', opts.category);
-
-  const { data, error } = await q;
-  const fromDb = error || !data ? [] : (data as unknown as Row[]).map(toPost);
+  const data = await dbRead((signal) => {
+    let q = db.from('journal_posts').select(LIST_COLUMNS)
+      .eq('status', 'published')
+      .lte('published_at', new Date().toISOString())
+      .order('published_at', { ascending: false })
+      .limit(Math.min(opts.limit ?? 100, 100));
+    if (opts.category) q = q.eq('category', opts.category);
+    return q.abortSignal(signal);
+  });
+  const fromDb = !data ? [] : (data as unknown as Row[]).map(toPost);
   return cap(mergePosts(fromDb, files));
 }
 
@@ -83,15 +118,21 @@ export async function getPublishedPost(slug: string): Promise<JournalPost | null
   }
 
   const file = (await staticPublishedPosts()).find((p) => p.slug === slug) ?? null;
-  const db = getSupabase();
+  const db = journalDb();
   if (!db) return file;
-  const { data, error } = await db.from('journal_posts').select(COLUMNS)
+  const data = await dbRead((signal) => db.from('journal_posts').select(COLUMNS)
     .eq('slug', slug)
     .eq('status', 'published')
     .lte('published_at', new Date().toISOString())
-    .maybeSingle();
-  if (error || !data) return file;
+    .abortSignal(signal)
+    .maybeSingle());
+  if (!data) return file;
   return toPost(data as unknown as Row);
+}
+
+/** 지금 공개된 원고 글 주소 — 글 상세를 미리 만들어 둘 때 쓴다 */
+export async function staticPostSlugs(): Promise<string[]> {
+  return (await staticPublishedPosts()).map((p) => p.slug);
 }
 
 /** 관련 글 — 같은 분류 먼저, 모자라면 최신 글로 채운다. */
