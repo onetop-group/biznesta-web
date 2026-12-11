@@ -2,7 +2,7 @@ import Link from 'next/link';
 import { ArrowRight } from '@/components/shared/Arrows';
 import MobileMenu from '@/components/site/MobileMenu';
 import BusinessInfo from '@/components/site/BusinessInfo';
-import { BOOK_NAV, consultHref } from '@/data/navigation';
+import { BOOK_NAV, consultHref, withJournal } from '@/data/navigation';
 import { pc12 } from '@/data/pc12';
 import { mo12 } from '@/data/mo12';
 import { JOURNAL_COPY } from '@/data/journal';
@@ -17,7 +17,7 @@ import styles from './JournalChrome.module.css';
  */
 export default function JournalChrome({ children, source }: { children: React.ReactNode; source?: string }) {
   const { header } = pc12;
-  const nav = [...header.nav, BOOK_NAV];
+  const nav = withJournal([...header.nav, BOOK_NAV]);
   const band = JOURNAL_COPY.band;
   const consult = source ? `/contact?source=${encodeURIComponent(source)}` : consultHref('journal');
 

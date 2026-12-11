@@ -38,7 +38,8 @@ export const NAV: NavItem[] = [
   { en: 'SOLUTION', ko: '맞춤 솔루션', href: '/solution' },
   { en: 'PRICE', ko: '제작 비용', href: '/price' },
   { en: 'PORTFOLIO', ko: '제작 사례', href: '/portfolio' },
-  { en: 'JOURNAL', ko: '저널', href: '/journal' },
+  /* 2026-12-11 — 한글 줄을 PC 메뉴와 같은 '칼럼·소식' 으로 */
+  { en: 'JOURNAL', ko: '칼럼·소식', href: '/journal' },
   /* 2026-09-28 — BIZNESTA BOOK(전자책 스토어) 추가. 모바일 드로어가 이 목록을 쓴다
      (components/site/MobileMenu.tsx 한 곳). */
   { en: 'BOOK', ko: 'BIZNESTA BOOK', href: '/book' },
@@ -59,6 +60,25 @@ export const NAV: NavItem[] = [
  * 긴 이름은 상담 버튼과 겹친다. 모바일 드로어는 자리가 넉넉해 전체 이름을 쓴다.
  */
 export const BOOK_NAV: NavItem = { en: 'BOOK', ko: '전자책', href: '/book' };
+
+/**
+ * 2026-12-11 — 저널(칼럼·소식) 입구. PC 상단 GNB 에서 ABOUT 바로 다음에 들어간다.
+ * 메뉴가 하나 늘어나므로 각 화면의 NAV_CENTER_X 는 기존 첫·끝 좌표 사이를 고르게
+ * 나눈 값(spreadX)으로 바뀐다. 홈(PC01)만 1024px 기준 262 + 64·i px 로 놓는다.
+ */
+export const JOURNAL_NAV: NavItem = { en: 'JOURNAL', ko: '칼럼·소식', href: '/journal' };
+
+/** 메뉴 목록에서 ABOUT 바로 뒤에 JOURNAL 을 넣는다(ABOUT 이 없으면 맨 끝). */
+export function withJournal(items: NavItem[]): NavItem[] {
+  if (items.some((n) => n.en === JOURNAL_NAV.en)) return items;
+  const i = items.findIndex((n) => n.en === 'ABOUT');
+  return i < 0 ? [...items, JOURNAL_NAV] : [...items.slice(0, i + 1), JOURNAL_NAV, ...items.slice(i + 1)];
+}
+
+/** first ~ last 사이에 n 개의 가운데 좌표를 같은 간격으로 만든다. */
+export function spreadX(first: number, last: number, n: number): number[] {
+  return Array.from({ length: n }, (_, i) => first + ((last - first) * i) / (n - 1));
+}
 
 /** 상담 진입 시 "어디에서 왔는지" 를 유지하기 위한 값. 아직 저장하지 않는다. */
 export type ConsultationSource =

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BOOK_NAV } from '@/data/navigation';
+import { BOOK_NAV, spreadX, withJournal } from '@/data/navigation';
 import { pc15 } from '@/data/pc15';
 import { ArrowRight } from '@/components/shared/Arrows';
 import {
@@ -8,7 +8,9 @@ import {
 import styles from './Pc15.module.css';
 
 /** Measured off BN_PC_15_ABOUT.png, in 1536-wide artwork coordinates. */
-const NAV_CENTER_X = [408, 537, 656, 773.5, 891, 1005.5, 1118, 1210];
+/* 2026-12-11 — ABOUT 다음에 JOURNAL(칼럼·소식) 추가. 기존 첫·끝 좌표 사이에 9개를 고르게.
+   이전 8개: [408, 537, 656, 773.5, 891, 1005.5, 1118, 1210] */
+const NAV_CENTER_X = spreadX(408, 1210, 9);
 const MISSION_X = [308, 541, 777, 1007];
 const MISSION_W = [224, 227, 224, 223];
 const BAND_CX = [636.5, 781, 941.5, 1117];
@@ -37,7 +39,7 @@ export default function Pc15() {
         </Link>
         <span className={styles.headerTagline}>{header.tagline}</span>
         <nav aria-label="주 메뉴">
-          {[...header.nav, BOOK_NAV].map((item, i) => (
+          {withJournal([...header.nav, BOOK_NAV]).map((item, i) => (
             <Link key={item.en} href={item.href} className={styles.navItem} style={{ left: u(NAV_CENTER_X[i]) }}>
               <span className={styles.navEn}>{item.en}</span>
               <span className={styles.navKo}>{item.ko}</span>

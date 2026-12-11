@@ -5,11 +5,13 @@ import {
   BarsIcon, CheckCircleIcon, ClockIcon, CrownIcon, DiamondIcon, GearIcon,
   HandshakeIcon, HeadsetIcon, MegaphoneIcon, PenIcon, PeopleIcon, ShareIcon,
 } from '@/components/shared/LineIcons';
-import { BOOK_NAV, consultHref } from '@/data/navigation';
+import { BOOK_NAV, consultHref, spreadX, withJournal } from '@/data/navigation';
 import styles from './Pc13.module.css';
 
 /** Measured off BN_PC_13_PRICE.png, in 1536-wide artwork coordinates. */
-const NAV_CENTER_X = [404, 536.5, 654, 762.5, 881.5, 996.5, 1107, 1203.5];
+/* 2026-12-11 — ABOUT 다음에 JOURNAL(칼럼·소식) 추가. 기존 첫·끝 좌표 사이에 9개를 고르게.
+   이전 8개: [404, 536.5, 654, 762.5, 881.5, 996.5, 1107, 1203.5] */
+const NAV_CENTER_X = spreadX(404, 1203.5, 9);
 const PLAN_X = [302, 544, 804, 1053];
 const PLAN_W = [229, 247, 234, 232];
 const ADDON_X = [320, 513, 709, 906, 1102, 1298];
@@ -43,7 +45,7 @@ export default function Pc13() {
         </Link>
         <span className={styles.headerTagline}>{header.tagline}</span>
         <nav aria-label="주 메뉴">
-          {[...header.nav, BOOK_NAV].map((item, i) => (
+          {withJournal([...header.nav, BOOK_NAV]).map((item, i) => (
             <Link key={item.en} href={item.href} className={styles.navItem} style={{ left: u(NAV_CENTER_X[i]) }}>
               <span className={styles.navEn}>{item.en}</span>
               <span className={styles.navKo}>{item.ko}</span>

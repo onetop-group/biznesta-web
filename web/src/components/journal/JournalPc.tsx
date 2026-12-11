@@ -1,6 +1,6 @@
 import Link from 'next/link';
 import { ArrowRight } from '@/components/shared/Arrows';
-import { consultHref } from '@/data/navigation';
+import { consultHref, spreadX, withJournal } from '@/data/navigation';
 import { pc12 } from '@/data/pc12';
 import { JOURNAL_CATEGORIES, JOURNAL_COPY, JOURNAL_STORIES, categoryLabel, type JournalStory } from '@/data/journal';
 import styles from './JournalPc.module.css';
@@ -25,7 +25,9 @@ import styles from './JournalPc.module.css';
  *   카드 4장 = 공개 글이 있으면 최신 4개(READ MORE → /journal/<slug>),
  *   없으면 처음 승인된 4개 그대로(READ MORE 는 표시만).
  */
-const NAV_CENTER_X = [409.5, 537.5, 657, 777.5, 896.5, 1010, 1119];
+/* 2026-12-11 — ABOUT 다음에 JOURNAL(칼럼·소식) 추가. 기존 첫·끝 좌표 사이에 8개를 고르게.
+   이전 7개: [409.5, 537.5, 657, 777.5, 896.5, 1010, 1119] */
+const NAV_CENTER_X = spreadX(409.5, 1119, 8);
 /** 카드 4장의 왼쪽 좌표 (폭 278.75, 사이 22) */
 const CARD_X = [281, 581.75, 882.5, 1183.25];
 const BAND_KEY_Y = [920, 941, 962, 983];
@@ -52,7 +54,7 @@ export default function JournalPc({ stories }: { stories?: JournalStory[] } = {}
         </Link>
         <span className={styles.headerTagline}>{header.tagline}</span>
         <nav aria-label="주 메뉴">
-          {header.nav.map((item, i) => (
+          {withJournal(header.nav).map((item, i) => (
             <Link key={item.en} href={item.href} className={styles.navItem}
                   style={{ left: u(NAV_CENTER_X[i]) }}>
               <span className={styles.navEn}>{item.en}</span>

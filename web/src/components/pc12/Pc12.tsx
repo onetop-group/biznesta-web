@@ -5,11 +5,13 @@ import {
   BarsIcon, BulbIcon, DiamondIcon, DocIcon, GearIcon, HeadsetIcon,
   MonitorIcon, PenIcon, PeopleIcon, PlayIcon, ShareIcon,
 } from '@/components/shared/LineIcons';
-import { BOOK_NAV, SERVICE_ROUTE, consultHref } from '@/data/navigation';
+import { BOOK_NAV, SERVICE_ROUTE, consultHref, spreadX, withJournal } from '@/data/navigation';
 import styles from './Pc12.module.css';
 
 /** Measured off BN_PC_12_SERVICE_SELECT.png, in 1536-wide artwork coordinates. */
-const NAV_CENTER_X = [409.5, 537.5, 657, 777.5, 896.5, 1010, 1119, 1212];
+/* 2026-12-11 — ABOUT 다음에 JOURNAL(칼럼·소식) 추가. 기존 첫·끝 좌표 사이에 9개를 고르게.
+   이전 8개: [409.5, 537.5, 657, 777.5, 896.5, 1010, 1119, 1212] */
+const NAV_CENTER_X = spreadX(409.5, 1212, 9);
 const CARD_X = [54, 295, 535, 776, 1017, 1259];
 const CARD_W = [226, 226, 227, 226, 227, 227];
 const ADV_CX = [1011.5, 1120, 1229.5, 1341];
@@ -42,7 +44,7 @@ export default function Pc12() {
         </Link>
         <span className={styles.headerTagline}>{header.tagline}</span>
         <nav aria-label="주 메뉴">
-          {[...header.nav, BOOK_NAV].map((item, i) => (
+          {withJournal([...header.nav, BOOK_NAV]).map((item, i) => (
             <Link key={item.en} href={item.href} className={styles.navItem} style={{ left: u(NAV_CENTER_X[i]) }}>
               <span className={styles.navEn}>{item.en}</span>
               <span className={styles.navKo}>{item.ko}</span>

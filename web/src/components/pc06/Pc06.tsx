@@ -2,11 +2,13 @@ import Link from 'next/link';
 import { pc06 } from '@/data/pc06';
 import { ArrowRight } from '@/components/shared/Arrows';
 import { BadgeIcon, BuildingIcon, CapIcon, CheckIcon, CrownIcon, DocIcon, PeopleIcon } from './Icons';
-import { BOOK_NAV, consultHref } from '@/data/navigation';
+import { BOOK_NAV, consultHref, spreadX, withJournal } from '@/data/navigation';
 import styles from './Pc06.module.css';
 
 /** Measured off BN_PC_06_DESIGN_DETAIL.png, in 1536-wide artwork coordinates. */
-const NAV_CENTER_X = [407.5, 536, 654.5, 769, 895, 1010, 1118.5, 1210.5];
+/* 2026-12-11 — ABOUT 다음에 JOURNAL(칼럼·소식) 추가. 기존 첫·끝 좌표 사이에 9개를 고르게.
+   이전 8개: [407.5, 536, 654.5, 769, 895, 1010, 1118.5, 1210.5] */
+const NAV_CENTER_X = spreadX(407.5, 1210.5, 9);
 const NAV_RULE_X = [477, 593.5, 716, 826, 959, 1060, 1210];
 
 const SWATCH_X = [44, 122, 200, 278];
@@ -46,7 +48,7 @@ export default function Pc06({ slug }: { slug?: string } = {}) {
         </Link>
         <span className={styles.headerTagline}>{header.tagline}</span>
         <nav aria-label="주 메뉴">
-          {[...header.nav, BOOK_NAV].map((item, i) => (
+          {withJournal([...header.nav, BOOK_NAV]).map((item, i) => (
             <Link key={item.en} href={item.href} className={styles.navItem} style={{ left: u(NAV_CENTER_X[i]) }}>
               <span className={styles.navEn}>{item.en}</span>
               <span className={styles.navKo}>{item.ko}</span>

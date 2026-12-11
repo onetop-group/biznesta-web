@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { BOOK_NAV } from '@/data/navigation';
+import { BOOK_NAV, spreadX, withJournal } from '@/data/navigation';
 import { pc16 } from '@/data/pc16';
 import { ArrowRight } from '@/components/shared/Arrows';
 import Pc16Form from './Pc16Form';
@@ -12,7 +12,9 @@ import type { ConsultationContext } from '@/data/navigation';
 import styles from './Pc16.module.css';
 
 /** Measured off BN_PC_16_CONTACT.png, in 1536-wide artwork coordinates. */
-const NAV_CENTER_X = [408, 537, 657, 775.5, 896, 1012, 1124.5, 1213];
+/* 2026-12-11 — ABOUT 다음에 JOURNAL(칼럼·소식) 추가. 기존 첫·끝 좌표 사이에 9개를 고르게.
+   이전 8개: [408, 537, 657, 775.5, 896, 1012, 1124.5, 1213] */
+const NAV_CENTER_X = spreadX(408, 1213, 9);
 /**
  * 상담 채널 카드 5칸 (2026-10-13 — 전자책 카드를 더하면서 다시 나눴다).
  *
@@ -64,7 +66,7 @@ export default function Pc16({ context = {} }: { context?: ConsultationContext }
         </Link>
         <span className={styles.headerTagline}>{header.tagline}</span>
         <nav aria-label="주 메뉴">
-          {[...header.nav, BOOK_NAV].map((item, i) => (
+          {withJournal([...header.nav, BOOK_NAV]).map((item, i) => (
             <Link key={item.en} href={item.href} className={styles.navItem} style={{ left: u(NAV_CENTER_X[i]) }}>
               <span className={styles.navEn}>{item.en}</span>
               <span className={styles.navKo}>{item.ko}</span>

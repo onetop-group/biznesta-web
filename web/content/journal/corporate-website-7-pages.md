@@ -6,7 +6,7 @@ seo_title: 기업 홈페이지 제작 기획 가이드 | 회사 홈페이지 필
 meta_description: 중소기업·B2B 회사 홈페이지에 꼭 들어가야 할 7개 페이지와 페이지별 핵심 요소를 정리했습니다. 기업 컨설팅 관점에서 거래처·지원자·고객이 확인하는 정보를 기준으로 설계하세요.
 cover_alt: 고층 오피스 회의실 테이블 위 사이트 구조도 종이와 포스트잇, 창밖 노을 도시 풍경
 cover_src: /assets/journal/corporate-website-7-pages/cover.jpg
-published_at: 2026-12-09T09:00:00+09:00
+published_at: 2026-09-24T10:00:00+09:00
 status: published
 published_note: 비즈네스타 기업 컨설팅 경험 기반 칼럼
 ---
