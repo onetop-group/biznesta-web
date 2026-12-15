@@ -3,6 +3,7 @@ import {
   GOOGLE_SITE_VERIFICATION, NAVER_SITE_VERIFICATION,
   ROBOTS, SITE_DESCRIPTION, SITE_NAME, SITE_URL,
 } from '@/lib/site';
+import WebAnalytics from '@/components/WebAnalytics';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -61,7 +62,10 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           crossOrigin="anonymous"
         />
       </head>
-      <body>{children}</body>
+      <body>
+        {children}
+        <WebAnalytics />
+      </body>
     </html>
   );
 }
