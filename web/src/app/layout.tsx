@@ -4,6 +4,7 @@ import {
   ROBOTS, SITE_DESCRIPTION, SITE_NAME, SITE_URL,
 } from '@/lib/site';
 import WebAnalytics from '@/components/WebAnalytics';
+import BackButton from '@/components/site/BackButton';
 import './globals.css';
 
 export const metadata: Metadata = {
@@ -64,6 +65,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body>
         {children}
+        <BackButton />
         <WebAnalytics />
       </body>
     </html>
