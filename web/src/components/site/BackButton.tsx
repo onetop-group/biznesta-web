@@ -112,7 +112,7 @@ export default function BackButton() {
         padding: '0 16px 0 12px',
         border: '1px solid rgba(20, 16, 32, 0.14)',
         borderRadius: 999,
-        background: 'rgba(255, 255, 255, 0.94)',
+        background: '#ffffff',
         color: '#1b1626',
         boxShadow: '0 6px 20px rgba(20, 16, 32, 0.16)',
         font: "600 14px/1 Pretendard, 'Pretendard Variable', sans-serif",
