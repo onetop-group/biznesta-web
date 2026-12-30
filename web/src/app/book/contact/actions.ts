@@ -4,6 +4,7 @@ import { headers } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { getSupabase } from '@/lib/supabase';
 import { toBookInquiryRow } from '@/lib/book/inquiry';
+import { notifyNewInquiry } from '@/lib/notify';
 
 /**
  * BIZNESTA BOOK 문의 접수.
@@ -60,5 +61,6 @@ export async function submitBookInquiry(formData: FormData) {
     redirect(`${back}${product ? '&' : '?'}err=save`);
   }
 
+  await notifyNewInquiry('새 전자책 문의', check.row as unknown as Record<string, unknown>);
   redirect(`${back}${product ? '&' : '?'}sent=1`);
 }

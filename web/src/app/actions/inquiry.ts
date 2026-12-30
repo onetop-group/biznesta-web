@@ -1,5 +1,6 @@
 'use server';
 
+import { notifyNewInquiry } from '@/lib/notify';
 import { headers } from 'next/headers';
 import { getSupabase, supabaseConfigured } from '@/lib/supabase';
 import { toInquiryRow } from '@/lib/inquiry-db';
@@ -87,5 +88,6 @@ export async function submitInquiry(
     console.error('[inquiry] insert 실패:', error.code, error.message);
     return { ok: false, kind: 'error' };
   }
+  await notifyNewInquiry('새 상담 문의', checked.row as unknown as Record<string, unknown>);
   return { ok: true };
 }
