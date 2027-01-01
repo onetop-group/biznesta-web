@@ -22,7 +22,9 @@ export default function Page() {
 
   return (
     <main className={styles.wrap}>
-      <p className={styles.brand}>BIZNESTA</p>
+      <p className={styles.brand}>
+        <Link href="/" aria-label="BIZNESTA 홈으로">BIZNESTA</Link>
+      </p>
       <h1 className={styles.title}>개인정보처리방침</h1>
       <p className={styles.meta}>최종 업데이트: {LAST_UPDATED}</p>
 
